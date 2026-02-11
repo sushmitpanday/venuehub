@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* --- Slider Styles --- */
+
+.main-slider-one__item {
+    position: relative;
+    height: 60vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    /* Changed Blue to Pure Black */
+    background-color: #000000;
+}
+
+.main-slider-one__bg {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 0;
+    width: 90%;
+    height: 95%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+.main-slider-one__overlay {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    right: 5%;
+    bottom: 0;
+    width: 90%;
+    height: 95%;
+    /* Darker overlay for better text pop */
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 2;
+}
+
+
+/* Animations */
+
+.swiper-slide-active .main-slider-one__bg {
+    animation: slideLeftToRight 6s linear forwards;
+}
+
+@keyframes slideLeftToRight {
+    0% {
+        transform: scale(1.05) translateX(-2%);
+    }
+    100% {
+        transform: scale(1) translateX(0);
+    }
+}
+
+
+/* Text Styling */
+
+.container {
+    position: relative;
+    z-index: 3;
+}
+
+.main-slider-one__sub-title {
+    /* Subtle Cyan for sub-titles */
+    color: #22d3ee;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.main-slider-one__title {
+    color: #fff;
+    font-weight: 900;
+    font-size: 4.5rem;
+    line-height: 1.1;
+}
+
+.main-slider-one__title span {
+    font-weight: 400;
+}
+
+.animate-text,
+.animate-text-delay,
+.animate-text-delay-2 {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s ease-out;
+}
+
+.swiper-slide-active .animate-text {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.4s;
+}
+
+.swiper-slide-active .animate-text-delay {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.6s;
+}
+
+.swiper-slide-active .animate-text-delay-2 {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.8s;
+}
+
+
+/* --- Booking Bar Styles (Black Theme) --- */
+
+.booking-container {
+    width: 100%;
+    margin: 0;
+    position: relative;
+    z-index: 10;
+}
+
+.booking-wrapper {
+    /* Changed from Off-white to Deep Zinc/Black */
+    background-color: #09090b;
+    display: flex;
+    align-items: stretch;
+    min-height: 100px;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.booking-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    flex: 1;
+    /* Darker border for segments */
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.flex-grow {
+    flex: 1.5 !important;
+}
+
+.booking-content .label {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    /* Lighter gray for labels */
+    color: #71717a;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.booking-content .value {
+    font-size: 16px;
+    font-weight: 700;
+    /* Pure white values */
+    color: #ffffff;
+    margin: 0;
+}
+
+.icon {
+    /* Changed Brown to Cyan for a modern look */
+    color: #22d3ee;
+    font-size: 18px;
+}
+
+.plus-minus {
+    display: flex;
+    gap: 8px;
+    /* Black background for buttons */
+    background: #27272a;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.booking-actions {
+    display: flex;
+    align-items: center;
+}
+
+.filter-icon {
+    color: #71717a;
+    padding: 0 25px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-icon:hover {
+    color: #22d3ee;
+}
+
+.search-btn {
+    /* Primary button now Cyan for visibility */
+    background-color: #06b6d4;
+    color: #000;
+    font-weight: 900;
+    border: none;
+    width: 100px;
+    height: 100%;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-btn:hover {
+    /* Darkens on hover */
+    background-color: #22d3ee;
+    transform: scale(1.02);
+}
